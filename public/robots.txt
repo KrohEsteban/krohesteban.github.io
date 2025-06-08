@@ -1,0 +1,7 @@
+# robots.txt para https://krohesteban.github.io
+
+User-agent: *
+Allow: /
+
+Sitemap: https://krohesteban.github.io/sitemap.xml
+Host: https://krohesteban.github.io

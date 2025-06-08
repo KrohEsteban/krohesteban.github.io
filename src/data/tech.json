@@ -1,0 +1,32 @@
+[
+	{
+		"name": "HTML - JS - CSS - Tailwind - Bootstrap",
+    "color": "#ec7063",
+		"level": 70
+	},
+	{
+		"name": "NextJS - SvelteKit - Astro",
+    "color": "#8e44ad",
+		"level": 65
+	},
+	{
+		"name": "Php - Symfony - Spring Boot - JAVA",
+    "color": "#3498db",
+		"level": 50
+	},
+	{
+		"name": "Docker - Git - Bash - AWS",
+    "color": "#16a085",
+		"level": 70
+	},
+	{
+		"name": "Wordpress - Strapi - Payload CMS",
+    "color": "#2ecc71",
+		"level": 65
+	},
+	{
+		"name": "IBM DB2 - MongoDB - MySql",
+    "color": "#f39c12",
+		"level": 60
+	}
+]

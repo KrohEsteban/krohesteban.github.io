@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Developer",
+    "company": "Nubity",
+    "period": "2022 - Actualidad",
+    "description": "Trabajo en una célula dedicada a un banco, desarrollando soluciones backend. En este rol, participo en el desarrollo de aplicaciones internas y la creación de apis con Java para otras plataformas más grandes, conectándonos directamente a la base de datos del banco. Además, trabajé en el desarrollo de stored procedures dentro de la base de datos, los cuales generaban nueva información para su posterior utilización. Siempre teniendo en cuenta que la empresa es partner de AWS por lo tanto buscamos creamos soluciónes basadas en la nube.",
+    "responsibilities": [
+      "Desarrollo de endpoints REST en Java y Spring Boot.",
+      "Integración con bases de datos DB2 y MySQL.",
+      "Mantenimiento y creación de stored procedures para procesos bancarios."
+    ],
+    "achievements": [
+      "Reducción del tiempo de desarrollo.",
+      "Manejo de Skeletons para actualizaciónes globales de dependencias."
+    ]
+  },
+  {
+    "title": "Freelancer",
+    "company": "Proyectos personales",
+    "period": "2021 - 2022",
+    "description": "Construí sitios institucionales, blogs y e-commerce usando Svelte, Wordpress, Next.js y Strapi. Reconstrui completamente de mi portfolio personal varias veces para practicar con diferentes frameworks frontend. Cree sitios e-commerce en Wordpress con integración de Mercado Pago. Agregué soporte para diferentes idiomas para un sitio web francés usando Docker, Strapi, y NextJS. Desarrollé una página web para la administración de resultados deportivos.",
+    "responsibilities": [
+      "Desarrollo de FrontEnd y SEO.",
+      "Gestión de todo el proceso de hosting para cada proyecto."
+    ],
+    "achievements": [
+      "Primeros lugares en el buscador con las palabras claves de cada cliente.",
+      "Personalización de CMS para cada cliente."
+    ]
+  }
+]
