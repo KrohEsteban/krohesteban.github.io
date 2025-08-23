@@ -5,27 +5,27 @@
 		"level": 70
 	},
 	{
-		"name": "NextJS - SvelteKit - Astro",
+		"name": "Next.js - SvelteKit - Astro",
     "color": "#8e44ad",
 		"level": 65
 	},
 	{
-		"name": "Php - Symfony - Spring Boot - JAVA",
+		"name": "PHP - Symfony - Spring Boot - Java",
     "color": "#3498db",
 		"level": 50
 	},
 	{
-		"name": "Docker - Git - Bash - AWS",
+		"name": "Docker - Git - Bash - AWS - GitHub Actions",
     "color": "#16a085",
 		"level": 70
 	},
 	{
-		"name": "Wordpress - Strapi - Payload CMS",
+		"name": "WordPress - Strapi - Payload CMS",
     "color": "#2ecc71",
 		"level": 65
 	},
 	{
-		"name": "IBM DB2 - MongoDB - MySql",
+		"name": "DB2 - MongoDB - MySQL",
     "color": "#f39c12",
 		"level": 60
 	}

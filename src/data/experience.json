@@ -3,29 +3,36 @@
     "title": "Developer",
     "company": "Nubity",
     "period": "2022 - Actualidad",
-    "description": "Trabajo en una célula dedicada a un banco, desarrollando soluciones backend. En este rol, participo en el desarrollo de aplicaciones internas y la creación de apis con Java para otras plataformas más grandes, conectándonos directamente a la base de datos del banco. Además, trabajé en el desarrollo de stored procedures dentro de la base de datos, los cuales generaban nueva información para su posterior utilización. Siempre teniendo en cuenta que la empresa es partner de AWS por lo tanto buscamos creamos soluciónes basadas en la nube.",
+    "description": "Trabajo en una célula dedicada a un banco, desarrollando soluciones backend. En este rol, participo en el desarrollo de aplicaciones internas y la creación de APIs con Java para otras plataformas más grandes, conectándonos directamente a la base de datos del banco. Además, trabajé en el desarrollo de stored procedures dentro de la base de datos, los cuales generaban nueva información para su posterior utilización. Siempre teniendo en cuenta que la empresa es partner de AWS por lo tanto buscamos creamos soluciones basadas en la nube.",
     "responsibilities": [
-      "Desarrollo de endpoints REST en Java y Spring Boot.",
-      "Integración con bases de datos DB2 y MySQL.",
-      "Mantenimiento y creación de stored procedures para procesos bancarios."
-    ],
-    "achievements": [
-      "Reducción del tiempo de desarrollo.",
-      "Manejo de Skeletons para actualizaciónes globales de dependencias."
+      "Desarrollo de APIs REST en Java / Spring Boot.",
+      "Integración con bases DB2 y MySQL; mantenimiento y creación de stored procedures para procesos bancarios.",
+      "Trabajo en célula dedicada a un banco; enfoque en buenas prácticas, Docker, Git y soluciones en la nube.",
+      "Mantenimiento de skeletons para actualizaciones globales de dependencias y reducción de tiempos de desarrollo."
     ]
   },
   {
     "title": "Freelancer",
     "company": "Proyectos personales",
     "period": "2021 - 2022",
-    "description": "Construí sitios institucionales, blogs y e-commerce usando Svelte, Wordpress, Next.js y Strapi. Reconstrui completamente de mi portfolio personal varias veces para practicar con diferentes frameworks frontend. Cree sitios e-commerce en Wordpress con integración de Mercado Pago. Agregué soporte para diferentes idiomas para un sitio web francés usando Docker, Strapi, y NextJS. Desarrollé una página web para la administración de resultados deportivos.",
+    "description": "Construí sitios institucionales, blogs y e-commerce usando Svelte, WordPress, Next.js y Strapi. Reconstruí completamente mi portfolio personal varias veces para practicar con diferentes frameworks frontend. Creé sitios e-commerce en WordPress con integración de Mercado Pago. Agregué soporte para diferentes idiomas para un sitio web francés usando Docker, Strapi, y NextJS. Desarrollé una página web para la administración de resultados deportivos.",
     "responsibilities": [
-      "Desarrollo de FrontEnd y SEO.",
-      "Gestión de todo el proceso de hosting para cada proyecto."
-    ],
-    "achievements": [
-      "Primeros lugares en el buscador con las palabras claves de cada cliente.",
-      "Personalización de CMS para cada cliente."
+      "Sitios institucionales, blogs y e-commerce con Svelte, WordPress, Next.js y Strapi.",
+      "Integración de Mercado Pago, internacionalización y despliegues con Docker.",
+      "Desarrollo de una web para gestión de resultados deportivos.",
+      "SEO: mejoras de posicionamiento orgánico (títulos, metadatos, performance)."
+    ]
+  },
+  {
+    "title": "Referente provincial y coordinador de Roller Hockey",
+    "company": "Federación Pampeana / Club Gral. San Martín",
+    "period": "2019 - Actualidad",
+    "description": "Soy referente del Roller Hockey en La Pampa y fundador del equipo Liebres, actualmente parte del Club General San Martín. Mi rol evolucionó de entrenador a dirigente, siempre enfocado en el crecimiento del deporte y la formación de equipos de trabajo sólidos. Coordino actividades, gestiono vínculos con instituciones y lidero la organización de torneos, horarios y nuevas oportunidades para que la disciplina siga expandiéndose en la provincia.",
+    "responsibilities": [
+      "Planificación del calendario provincial y coordinación de fechas/amistosos.",
+      "Organización integral de torneos: fixture, horarios, reglamento y arbitraje.",
+      "Logística e infraestructura: canchas, equipamiento, presupuesto y proveedores.",
+      "Comunicación y comunidad: redes, resultados, prensa y vínculo con municipios/clubes."
     ]
   }
 ]

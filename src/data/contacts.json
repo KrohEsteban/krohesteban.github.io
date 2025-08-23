@@ -5,12 +5,12 @@
     "link": "https://api.whatsapp.com/send?phone=+542954442060&text=Hola,%20%20vi%20tu%20numero%20en%20la%20página%20web!"
   },
   {
-    "label": "Sitioweb",
-    "value": "www.krohesteban.github.io",
+    "label": "Sitio web",
+    "value": "krohesteban.github.io",
     "link": "https://krohesteban.github.io"
   },
   {
-    "label": "Github",
+    "label": "GitHub",
     "value": "github.com/KrohEsteban",
     "link": "https://github.com/KrohEsteban"
   },
@@ -20,7 +20,7 @@
     "link": "https://www.linkedin.com/in/estebankroh"
   },
   {
-    "label": "Correo",
+    "label": "Email",
     "value": "krohesteban@gmail.com",
     "link": "mailto:krohesteban@gmail.com"
   }
