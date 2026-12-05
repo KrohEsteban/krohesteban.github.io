@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en",
+  "files": [
+    "**/*.astro",
+    "**/*.css",
+    "**/*.js",
+    "**/*.json",
+    "**/*.md",
+    "**/*.ts",
+    "**/*.yaml",
+    "**/*.yml",
+    "Makefile"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.astro/**",
+    "package-lock.json",
+    "src/components/EstebanSVG.astro",
+    "src/assets/**"
+  ],
+  "ignoreRegExpList": [
+    "https?://\\S+",
+    "\\b[\\w.+-]+@[\\w-]+\\.[\\w.]+\\b"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "es-es",
+      "path": "/usr/local/lib/node_modules/@cspell/dict-es-es/Spanish.trie.gz",
+      "addWords": true
+    },
+    {
+      "name": "project-terms",
+      "path": "./project-terms.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "es-es",
+    "project-terms"
+  ],
+  "ignoreWords": [
+    "zzzqwx",
+    "zzqwx"
+  ]
+}

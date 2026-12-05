@@ -1,0 +1,23 @@
+services:
+  app:
+    image: estebankroh-cli:local
+    build:
+      context: ..
+      dockerfile: .docker/cli/Dockerfile
+    volumes:
+      - ..:/app
+      - /app/node_modules
+    ports:
+      - "4321:4321"
+    environment:
+      - NODE_ENV=development
+    command: npm run dev
+
+  cli:
+    image: estebankroh-cli:local
+    build:
+      context: ..
+      dockerfile: .docker/cli/Dockerfile
+    working_dir: /app
+    volumes:
+      - ..:/app

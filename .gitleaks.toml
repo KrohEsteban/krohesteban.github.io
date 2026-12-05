@@ -1,0 +1,18 @@
+title = "estebankroh.com gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output, dependencies and committed tooling data."
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)dist/''',
+  '''(^|/)\.astro/''',
+  '''(^|/)\.git/''',
+  '''(^|/)package-lock\.json$''',
+]
+# The deliberately fake high-entropy fixture quoted by the plan.
+regexes = [
+  '''Zq7Vb3Nx9Lm2Wp6Tr1Hc8Kf4Jd0Sg5Ya''',
+]
