@@ -121,7 +121,7 @@ check-markdown: ## Lint the Markdown files.
 	for f in $$paths; do \
 		test -f "$$f" || { echo "error: missing Markdown file: $$f"; exit 1; }; \
 	done; \
-	markdownlint-cli2 --config .markdownlint-cli2.yaml $$paths; \
+	markdownlint-cli2 $$paths; \
 	echo "checked Markdown: $$paths"
 
 check-secrets: ## Scan the tree for leaked secrets.
