@@ -1,4 +1,4 @@
-FROM alpine:3.24.4 AS tools
+FROM alpine:3.25.0 AS tools
 
 ARG TARGETARCH
 ARG ACTIONLINT_VERSION=1.7.12
@@ -41,15 +41,15 @@ RUN set -eu; \
     install -m 0755 /out/actionlint /usr/local/bin/actionlint; \
     install -m 0755 /out/gitleaks /usr/local/bin/gitleaks
 
-FROM node:22-alpine AS cli
+FROM node:26-alpine AS cli
 
-COPY --from=ghcr.io/hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d /bin/hadolint /usr/local/bin/hadolint
+COPY --from=ghcr.io/hadolint/hadolint:v2.16.1@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d /bin/hadolint /usr/local/bin/hadolint
 COPY --from=tools /usr/local/bin/actionlint /usr/local/bin/actionlint
 COPY --from=tools /usr/local/bin/gitleaks /usr/local/bin/gitleaks
 
 RUN apk add --no-cache bash git jq make \
     && npm install --global --no-fund --no-audit \
-        cspell@10.5.2 \
+        cspell@10.7.0 \
         @cspell/dict-es-es@3.0.9 \
         markdownlint-cli2@0.24.2 \
     && git config --system --add safe.directory /app
