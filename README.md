@@ -58,6 +58,10 @@ rama `master`.
 - GitHub Pages - Hosting
 - GitHub Actions - CI/CD (actions oficiales)
 - Docker - Entorno de desarrollo y chequeos
+- Node 26 - Versión única declarada en `.nvmrc`, en el `FROM node:26-alpine` del
+  Dockerfile y en `engines.node`; los tres tienen que coincidir
+- TypeScript 6.0.3 - Fijado porque `@astrojs/check@0.9.12` declara
+  `typescript: ^5.0.0 || ^6.0.0` y `astro check` aborta con TypeScript 7
 
 ## 📁 Estructura del proyecto
 
