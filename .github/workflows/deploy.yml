@@ -22,17 +22,11 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
+    - name: Build the cli image
+      run: docker compose -f .docker/compose.yaml build cli
 
-    - name: Install dependencies
-      run: npm ci
-
-    - name: Build
-      run: npm run build
+    - name: Run checks
+      run: docker compose -f .docker/compose.yaml run --rm cli make check
 
     - name: Upload artifact
       if: github.ref == 'refs/heads/master'
