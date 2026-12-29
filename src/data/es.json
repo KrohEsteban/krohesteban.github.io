@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "title": "Esteban Kroh — Desarrollador Full-Stack · AWS Certified",
+    "description": "Desarrollador Full-Stack y DevOps en Nubity, AWS Certified Developer Associate y referente de roller hockey en La Pampa. Desarrollo de aplicaciones de punta a punta, automatización y liderazgo de equipos."
+  },
+  "language": {
+    "label": "Idioma / Language"
+  },
+  "nav": {
+    "label": "Secciones",
+    "home": "Inicio",
+    "company": "Experiencia",
+    "cert": "Certificación",
+    "hockey": "Hockey",
+    "freelance": "Proyectos",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "kicker": "Desarrollador Full-Stack · DevOps",
+    "title": "Construyo software, dirijo equipos y <em>automatizo procesos</em>.",
+    "lede": "Más de 3 años en Nubity haciendo backend para el sector bancario, certificado AWS Developer Associate y referente de roller hockey en La Pampa.",
+    "chip1": "Nubity · 3+ años",
+    "chip2": "AWS Certified",
+    "chip3": "Roller hockey · La Pampa",
+    "cta1": "Hablemos",
+    "cta2": "Ver trayectoria",
+    "scroll": "Scroll"
+  },
+  "company": {
+    "eyebrow": "01 — Experiencia",
+    "title": "Experiencia",
+    "jobs": [
+      {
+        "name": "Nubity",
+        "role": "Desarrollador",
+        "period": "2022 — actualidad",
+        "body": "Trabajo en una célula dedicada a un banco acompañando las aplicaciones de principio a fin: desarrollo frontend y backend (Next.js, Java y Spring Boot), APIs consumidas por otras plataformas, integración directa con las bases de datos del banco y stored procedures que generan información para otros procesos. Trabajamos con una dinámica estilo DevOps donde, además de desarrollar, hacemos de todo: automatizamos procesos, mantenemos pipelines y nos ocupamos de los despliegues en servidores on-premise del cliente y de soluciones cloud en AWS, con foco en buenas prácticas y entregas sostenidas.",
+        "bullets": [
+          "Desarrollo de punta a punta: frontend con Next.js y APIs REST con Java y Spring Boot a lo largo de todo el ciclo de vida de la aplicación.",
+          "Integración con DB2 y MySQL; mantenimiento y creación de stored procedures para procesos bancarios.",
+          "Trabajo en célula bancaria con foco en buenas prácticas, Docker, Git y despliegues on-premise y en la nube.",
+          "Mantenimiento de skeletons y actualizaciones globales de dependencias para acelerar el desarrollo."
+        ],
+        "tags": [
+          "Java",
+          "Spring Boot",
+          "Next.js",
+          "REST APIs",
+          "DB2",
+          "MySQL",
+          "Stored procedures",
+          "Docker",
+          "Git",
+          "AWS",
+          "CI/CD"
+        ],
+        "stackNote": "Usamos estas herramientas entre otras: no siempre trabajamos con lo mismo y, si tenemos que continuar una aplicación con otro lenguaje o framework, lo tomamos sin problema."
+      },
+      {
+        "name": "Freelance",
+        "role": "Desarrollador freelance",
+        "period": "Antes de 2022",
+        "body": "Antes de trabajar en Nubity tomé trabajos freelance para aprender nuevas tecnologías. Hice sitios, blogs, portfolios y una aplicación de gestión de resultados deportivos, cambiando de stack en cada proyecto para probar enfoques distintos.",
+        "bullets": [
+          "Sitios, blogs y portfolios con HTML, CSS y JavaScript; después con React, Gatsby y Next.js.",
+          "Resultados de la Liga de Veteranos: React con Firebase, React + Strapi con GraphQL y Next.js + MongoDB con autenticación y PWA.",
+          "Frontend y backend con TypeScript: Next.js, Payload CMS, GraphQL, Tailwind, pagos con Stripe y envío de mails.",
+          "SEO técnico y despliegues con Docker; integraciones con WordPress y Mercado Pago en proyectos de e-commerce."
+        ],
+        "tags": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React",
+          "Gatsby",
+          "Next.js",
+          "TypeScript",
+          "Firebase",
+          "Strapi",
+          "Payload CMS",
+          "MongoDB",
+          "GraphQL",
+          "Tailwind",
+          "Docker",
+          "WordPress"
+        ],
+        "stackNote": "Cada proyecto lo encaré con el stack que mejor le servía para aprender algo nuevo; estas son algunas de las herramientas que usé."
+      }
+    ],
+    "stackTitle": "Stack y foco"
+  },
+  "cert": {
+    "eyebrow": "02 — Certificación",
+    "title": "AWS Certified Developer – Associate",
+    "kicker": "Amazon Web Services",
+    "name": "AWS Certified Developer – Associate",
+    "body": "Certificación oficial de desarrollador asociado en AWS: servicios core, desarrollo, seguridad, despliegue, debugging y arquitectura serverless. Insignia verificable online en Credly.",
+    "verify": "Verificar credencial ↗",
+    "verifyUrl": "https://www.credly.com/badges/9acbfe9b-7138-4ccb-b818-f65380300d88"
+  },
+  "hockey": {
+    "eyebrow": "03 — Roller hockey",
+    "title": "De las clases a la dirigencia",
+    "lede": "El roller hockey me dio herramientas para el trabajo con grupos de personas: enseñar, coordinar, organizar y sostener proyectos. Son las mismas habilidades que aplico todos los días en tecnología.",
+    "photo": "foto a subir",
+    "steps": [
+      {
+        "tag": "Inicios",
+        "title": "Jugador",
+        "text": "Empecé con roller street, slalom y hockey. Ahí aprendí lo básico del deporte, la técnica y el trabajo en equipo sobre patines. Con los años pasé por distintos torneos y categorías, y esa etapa como jugador me dejó la base para después enseñar y acompañar a otros desde adentro de la pista."
+      },
+      {
+        "tag": "Formación",
+        "title": "Profesor",
+        "text": "Comencé dando clases de slalom y de hockey, y me quedé con las clases de hockey porque me gusta la dinámica de grupo: enseñar, motivar y ver cómo progresa el equipo. Planificar entrenamientos y acompañar jugadores de todas las edades me enseñó a organizar, comunicar y sostener un grupo, algo que después llevé a todos los proyectos que encaré."
+      },
+      {
+        "tag": "Provincial",
+        "title": "Referente",
+        "text": "Fundé el equipo Liebres, hoy parte del Club General San Martín. Le vendí todas mis clases al club para que pusiera su propio profesor, y así pude dedicarme de lleno al desarrollo de software y seguir ayudando al roller desde otro lugar. Como referente provincial coordino actividades, calendarios y vínculos con instituciones: fechas, amistosos, clubes, municipios y la federación."
+      },
+      {
+        "tag": "Actualidad",
+        "title": "Dirigente",
+        "text": "Hoy presido el comité de roller hockey de la Federación Pampeana. Organizo torneos de punta a punta: fixture, horarios, reglamento y arbitraje; logística, canchas, equipamiento y presupuesto; comunicación, resultados, prensa y comunidad."
+      }
+    ]
+  },
+  "free": {
+    "eyebrow": "05 — Freelance y proyectos personales",
+    "title": "Aprendizaje fuera de horario",
+    "body": "Hago trabajos freelance y proyectos personales para probar herramientas nuevas, salir de la rutina y conocer otras realidades. Muchos de esos proyectos quedan como experimentos a mitad de camino: son parte de cómo aprendo. Recién ahora estoy empezando a abrirme a tomar más trabajos freelance, con foco en sitios, e-commerce y automatizaciones.",
+    "tags": [
+      "Sitios y landings",
+      "E-commerce",
+      "Automatizaciones",
+      "APIs e integraciones",
+      "Docker y CI",
+      "SEO y performance"
+    ],
+    "sideEyebrow": "Disponibilidad",
+    "sideBody": "Tomo proyectos puntuales fuera del horario laboral, sin apuro y con alcance claro.",
+    "cta": "Contame tu idea"
+  },
+  "contact": {
+    "eyebrow": "06 — Contacto",
+    "title": "Hablemos",
+    "lede": "¿Un proyecto freelance puntual, una oportunidad laboral o una mano con la organización de un torneo? Escribime.",
+    "labels": {
+      "whatsapp": "WhatsApp",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "email": "Email"
+    }
+  },
+  "footer": {
+    "text": "Hecho con Astro · estebankroh.com"
+  }
+}

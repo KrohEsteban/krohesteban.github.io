@@ -1,0 +1,42 @@
+---
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+---
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="top">
+  <span class="pill">
+    <a class="brand" href="#inicio" aria-label="Esteban Kroh">EK<span>.</span></a>
+  </span>
+  <div class="pill lang" role="group" aria-label={content.language.label} data-aria-i18n="language.label">
+    <button type="button" data-lang="es" class="on" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<nav class="rail" aria-label={content.nav.label} data-aria-i18n="nav.label">
+  <a href="#inicio" class="on" aria-current="location" aria-label={content.nav.home} data-aria-i18n="nav.home">
+    <span class="txt" data-i18n="nav.home">{content.nav.home}</span><i></i>
+  </a>
+  <a href="#empresa" aria-label={content.nav.company} data-aria-i18n="nav.company">
+    <span class="txt" data-i18n="nav.company">{content.nav.company}</span><i></i>
+  </a>
+  <a href="#certificacion" aria-label={content.nav.cert} data-aria-i18n="nav.cert">
+    <span class="txt" data-i18n="nav.cert">{content.nav.cert}</span><i></i>
+  </a>
+  <a href="#hockey" aria-label={content.nav.hockey} data-aria-i18n="nav.hockey">
+    <span class="txt" data-i18n="nav.hockey">{content.nav.hockey}</span><i></i>
+  </a>
+  <a href="#freelance" aria-label={content.nav.freelance} data-aria-i18n="nav.freelance">
+    <span class="txt" data-i18n="nav.freelance">{content.nav.freelance}</span><i></i>
+  </a>
+  <a href="#contacto" aria-label={content.nav.contact} data-aria-i18n="nav.contact">
+    <span class="txt" data-i18n="nav.contact">{content.nav.contact}</span><i></i>
+  </a>
+</nav>

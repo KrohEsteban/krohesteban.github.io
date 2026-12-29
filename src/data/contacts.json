@@ -1,26 +1,21 @@
 [
   {
-    "label": "Teléfono",
+    "key": "whatsapp",
     "value": "2954-442060",
     "link": "https://api.whatsapp.com/send?phone=+542954442060&text=Hola,%20%20vi%20tu%20numero%20en%20la%20página%20web!"
   },
   {
-    "label": "Sitio web",
-    "value": "estebankroh.com",
-    "link": "https://estebankroh.com"
-  },
-  {
-    "label": "GitHub",
+    "key": "github",
     "value": "github.com/KrohEsteban",
     "link": "https://github.com/KrohEsteban"
   },
   {
-    "label": "LinkedIn",
+    "key": "linkedin",
     "value": "linkedin.com/in/estebankroh",
     "link": "https://www.linkedin.com/in/estebankroh"
   },
   {
-    "label": "Email",
+    "key": "email",
     "value": "krohesteban@gmail.com",
     "link": "mailto:krohesteban@gmail.com"
   }

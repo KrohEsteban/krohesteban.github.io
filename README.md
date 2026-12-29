@@ -67,8 +67,30 @@ rama `master`.
 
 ```text
 src/
-├── components/     # Componentes reutilizables
-├── data/          # Datos estáticos (JSON)
-├── pages/         # Páginas del sitio
-└── styles/        # Estilos globales
+├── assets/         # Imágenes del sitio
+│   ├── cert/       # aws-cert.png opcional para la certificación
+│   └── hockey/     # patinaje-1.jpg a patinaje-8.jpg opcionales (2 por paso)
+├── components/     # Secciones, chips, capa PCB y firma
+├── data/           # Contenido ES/EN, contactos y configuración OG
+├── pages/          # index.astro y og.jpg.ts
+├── scripts/        # Generador de la capa PCB (circuit.ts)
+└── styles/         # Estilos globales
 ```
+
+El contenido en español e inglés vive en `src/data/es.json` y
+`src/data/en.json`. Las imágenes opcionales se detectan automáticamente en
+build: `src/assets/cert/aws-cert.png` para la insignia de certificación y
+`src/assets/hockey/patinaje-1.jpg` a `patinaje-8.jpg` para la línea de tiempo
+de roller hockey, con dos imágenes por paso. Si no existen, la página muestra
+marcadores de posición y el build sigue funcionando.
+
+La capa decorativa de circuito (`src/components/PcbLayer.astro`) se dibuja en
+el cliente con `src/scripts/circuit.ts`. En cada carga de página se elige una
+semilla aleatoria de 32 bits con `crypto.getRandomValues` (o `Math.random` como
+alternativa) y se conserva en una variable de esa carga, de modo que el mismo
+trazado se reutiliza en `load`, `resize` con debounce y cambios de idioma
+mientras la página sigue abierta; recargar genera un trazado nuevo. Si no hay
+una semilla válida, el generador usa `data-seed` y la constante `CIRCUIT_SEED`
+(`20261231`) como respaldo del HTML generado en el servidor. El módulo también
+se importa en el build para compartir las etiquetas técnicas; el HTML generado
+en el servidor no se reemplaza.

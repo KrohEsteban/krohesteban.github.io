@@ -1,0 +1,49 @@
+---
+import Chip from './Chip.astro';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+---
+
+<section id="empresa" class="sec">
+  <div class="sec-grid">
+    <Chip section="empresa" reference="U2 · WORK" icon="bank" />
+    <div class="sec-content">
+      <span class="eyebrow reveal" data-i18n="company.eyebrow">{content.company.eyebrow}</span>
+      <h2 class="sec-title reveal" data-i18n="company.title">{content.company.title}</h2>
+      <div class="jobs">
+        {content.company.jobs.map((job, index) => (
+          <div class="company-grid">
+            <article class="card reveal">
+              <div class="company-head">
+                <div class="company-logo" aria-hidden="true">{job.name.charAt(0)}</div>
+                <div class="company-title">
+                  <h3 data-i18n={`company.jobs.${index}.name`}>{job.name}</h3>
+                  <span class="company-role" data-i18n={`company.jobs.${index}.role`}>{job.role}</span>
+                </div>
+                <span class="period" data-i18n={`company.jobs.${index}.period`}>{job.period}</span>
+              </div>
+              <p data-i18n={`company.jobs.${index}.body`}>{job.body}</p>
+              <ul class="bullets">
+                {job.bullets.map((bullet, bulletIndex) => (
+                  <li data-i18n={`company.jobs.${index}.bullets.${bulletIndex}`}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+            <aside class="card stack-side reveal d1">
+              <h4 data-i18n="company.stackTitle">{content.company.stackTitle}</h4>
+              <div class="tags" data-i18n-tags={`company.jobs.${index}.tags`}>
+                {job.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+              <p class="stack-note" data-i18n={`company.jobs.${index}.stackNote`}>{job.stackNote}</p>
+            </aside>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

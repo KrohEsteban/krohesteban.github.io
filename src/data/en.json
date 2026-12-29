@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "title": "Esteban Kroh — Full-Stack Developer · AWS Certified",
+    "description": "Full-Stack and DevOps developer at Nubity, AWS Certified Developer Associate and roller hockey referent in La Pampa. End-to-end application development, automation and team leadership."
+  },
+  "language": {
+    "label": "Idioma / Language"
+  },
+  "nav": {
+    "label": "Sections",
+    "home": "Home",
+    "company": "Experience",
+    "cert": "Certification",
+    "hockey": "Roller hockey",
+    "freelance": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "kicker": "Full-Stack Developer · DevOps",
+    "title": "I build software, lead teams and <em>automate processes</em>.",
+    "lede": "3+ years at Nubity building backend for the banking sector, AWS Certified Developer Associate and roller hockey referent in La Pampa.",
+    "chip1": "Nubity · 3+ years",
+    "chip2": "AWS Certified",
+    "chip3": "Roller hockey · La Pampa",
+    "cta1": "Let’s talk",
+    "cta2": "View journey",
+    "scroll": "Scroll"
+  },
+  "company": {
+    "eyebrow": "01 — Experience",
+    "title": "Experience",
+    "jobs": [
+      {
+        "name": "Nubity",
+        "role": "Developer",
+        "period": "2022 — present",
+        "body": "I work in a squad dedicated to a bank, following applications end to end: frontend and backend development (Next.js, Java and Spring Boot), APIs consumed by other platforms, direct integration with the bank's databases and stored procedures that generate data for downstream processes. We work in a DevOps-style dynamic where, besides developing, we do it all: we automate processes, maintain pipelines and handle deployments to the client's on-premise servers and to cloud solutions on AWS, with a focus on good practices and steady delivery.",
+        "bullets": [
+          "End-to-end development: Next.js frontend and REST APIs with Java and Spring Boot across the whole application lifecycle.",
+          "DB2 and MySQL integration; maintaining and creating stored procedures for banking processes.",
+          "Banking squad work focused on good practices, Docker, Git and on-premise and cloud deployments.",
+          "Maintaining skeletons and global dependency updates to speed up development."
+        ],
+        "tags": [
+          "Java",
+          "Spring Boot",
+          "Next.js",
+          "REST APIs",
+          "DB2",
+          "MySQL",
+          "Stored procedures",
+          "Docker",
+          "Git",
+          "AWS",
+          "CI/CD"
+        ],
+        "stackNote": "We use these tools among others: we don't always work with the same stack and, if we have to continue an application in another language or framework, we take it on without issue."
+      },
+      {
+        "name": "Freelance",
+        "role": "Freelance developer",
+        "period": "Before 2022",
+        "body": "Before Nubity I took on freelance work to learn new technologies. I built sites, blogs, portfolios and a sports results management app, switching stacks on each project to try different approaches.",
+        "bullets": [
+          "Sites, blogs and portfolios with HTML, CSS and JavaScript; later with React, Gatsby and Next.js.",
+          "Liga de Veteranos results: React with Firebase, React + Strapi with GraphQL, and Next.js + MongoDB with authentication and PWA.",
+          "Frontend and backend in TypeScript: Next.js, Payload CMS, GraphQL, Tailwind, Stripe payments and email delivery.",
+          "Technical SEO and Docker deployments; WordPress and Mercado Pago integrations in e-commerce projects."
+        ],
+        "tags": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "React",
+          "Gatsby",
+          "Next.js",
+          "TypeScript",
+          "Firebase",
+          "Strapi",
+          "Payload CMS",
+          "MongoDB",
+          "GraphQL",
+          "Tailwind",
+          "Docker",
+          "WordPress"
+        ],
+        "stackNote": "Each project was tackled with the stack that suited it best to learn something new; these are some of the tools I used."
+      }
+    ],
+    "stackTitle": "Stack & focus"
+  },
+  "cert": {
+    "eyebrow": "02 — Certification",
+    "title": "AWS Certified Developer – Associate",
+    "kicker": "Amazon Web Services",
+    "name": "AWS Certified Developer – Associate",
+    "body": "Official AWS associate developer certification: core services, development, security, deployment, debugging and serverless architecture. Badge verifiable online on Credly.",
+    "verify": "Verify credential ↗",
+    "verifyUrl": "https://www.credly.com/badges/9acbfe9b-7138-4ccb-b818-f65380300d88"
+  },
+  "hockey": {
+    "eyebrow": "03 — Roller hockey",
+    "title": "From classes to leadership",
+    "lede": "Roller hockey gave me tools for working with groups of people: teaching, coordinating, organising and sustaining projects. They are the same skills I apply every day in technology.",
+    "photo": "photo to upload",
+    "steps": [
+      {
+        "tag": "Beginnings",
+        "title": "Player",
+        "text": "I started with roller street, slalom and hockey. That's where I learned the basics of the sport, the technique and teamwork on skates. Over the years I went through different tournaments and categories, and that stage as a player gave me the foundation to later teach and support others from inside the rink."
+      },
+      {
+        "tag": "Coaching",
+        "title": "Coach",
+        "text": "I started teaching slalom and hockey classes, and stayed with the hockey classes because I love group dynamics: teaching, motivating and watching the team progress. Planning training sessions and supporting players of all ages taught me to organise, communicate and sustain a group, something I later brought to every project I took on."
+      },
+      {
+        "tag": "Province",
+        "title": "Referent",
+        "text": "I founded the Liebres team, now part of Club General San Martín. I sold all my classes to the club so they could bring in their own teacher, which let me focus fully on software development and keep helping roller hockey from another place. As provincial referent I coordinate activities, schedules and institutional relationships: fixtures, friendlies, clubs, municipalities and the federation."
+      },
+      {
+        "tag": "Today",
+        "title": "Director",
+        "text": "Today I chair the roller hockey committee of the Federación Pampeana. I run tournaments end to end: fixtures, schedules, rules and refereeing; logistics, rinks, gear and budget; communication, results, press and community."
+      }
+    ]
+  },
+  "free": {
+    "eyebrow": "05 — Freelance & side projects",
+    "title": "Learning off the clock",
+    "body": "I take on freelance work and personal projects to try new tools, step outside the routine and experience other industries. Many of those side projects end up as half-finished experiments: that is part of how I learn. I am just now starting to open up to more freelance work, focused on sites, e-commerce and automation.",
+    "tags": [
+      "Sites & landings",
+      "E-commerce",
+      "Automations",
+      "APIs & integrations",
+      "Docker & CI",
+      "SEO & performance"
+    ],
+    "sideEyebrow": "Availability",
+    "sideBody": "I take on focused projects outside working hours, at a relaxed pace and with a clear scope.",
+    "cta": "Tell me your idea"
+  },
+  "contact": {
+    "eyebrow": "06 — Contact",
+    "title": "Let’s talk",
+    "lede": "A one-off freelance project, a job opportunity or a hand organising a tournament? Get in touch.",
+    "labels": {
+      "whatsapp": "WhatsApp",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "email": "Email"
+    }
+  },
+  "footer": {
+    "text": "Built with Astro · estebankroh.com"
+  }
+}

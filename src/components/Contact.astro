@@ -1,0 +1,41 @@
+---
+import Chip from './Chip.astro';
+import contacts from '../data/contacts.json';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+const labels = content.contact.labels as Record<string, string>;
+---
+
+<section id="contacto" class="sec">
+  <div class="sec-grid">
+    <Chip section="contacto" reference="J1 · LINK" icon="link" />
+    <div class="sec-content">
+      <span class="eyebrow reveal" data-i18n="contact.eyebrow">{content.contact.eyebrow}</span>
+      <h2 class="sec-title reveal" data-i18n="contact.title">{content.contact.title}</h2>
+      <p class="sec-lede reveal" data-i18n="contact.lede">{content.contact.lede}</p>
+      <div class="contact-grid" id="contactGrid">
+        {contacts.map((contact) => (
+          <a
+            class="contact-card reveal in"
+            href={contact.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              <span class="lbl" data-contact-label={contact.key}>
+                {labels[contact.key] ?? contact.key}
+              </span>
+              <span class="val">{contact.value}</span>
+            </span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

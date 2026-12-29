@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Chip from './Chip.astro';
+import EstebanSVG from './EstebanSVG.astro';
+import Perfil from '../assets/perfil.jpg';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+---
+
+<section id="inicio" class="sec hero">
+  <svg class="hex-deco" viewBox="0 0 120 120" aria-hidden="true">
+    <g fill="none" stroke="#00ffe1" stroke-width="1.6">
+      <path d="M30 8l17 10v20L30 48 13 38V18z"></path>
+      <path d="M64 30l17 10v20L64 70 47 60V40z"></path>
+      <path d="M30 52l17 10v20L30 92 13 82V62z" fill="rgba(0,255,225,.12)"></path>
+      <path d="M47 38v22" stroke="#00ffe1"></path>
+      <path d="M64 70v14l-14 8" stroke="#b39cff"></path>
+      <circle cx="98" cy="16" r="4"></circle>
+      <circle cx="102" cy="86" r="4"></circle>
+      <path d="M98 20v30l4 32"></path>
+    </g>
+  </svg>
+  <div class="sec-grid">
+    <Chip section="inicio" reference="U1 · MCU" icon="mcu" active />
+    <div class="sec-content hero-inner">
+      <div class="avatar-hex reveal in">
+        <div class="avatar-hex-inner">
+          <Image
+            src={Perfil}
+            alt="Esteban Kroh"
+            class="avatar"
+            width={176}
+            height={264}
+            loading="eager"
+          />
+        </div>
+      </div>
+      <div class="signature reveal in">
+        <EstebanSVG />
+      </div>
+      <p class="kicker reveal" data-i18n="hero.kicker">{content.hero.kicker}</p>
+      <h1 class="hero-title reveal d1" data-i18n-html="hero.title" set:html={content.hero.title}></h1>
+      <p class="lede reveal d2" data-i18n="hero.lede">{content.hero.lede}</p>
+      <div class="chips reveal d2">
+        <span class="chip-tag accent" data-i18n="hero.chip2">{content.hero.chip2}</span>
+        <span class="chip-tag" data-i18n="hero.chip1">{content.hero.chip1}</span>
+        <span class="chip-tag" data-i18n="hero.chip3">{content.hero.chip3}</span>
+      </div>
+      <div class="cta reveal d3">
+        <a class="btn primary" href="#contacto" data-i18n="hero.cta1">{content.hero.cta1}</a>
+        <a class="btn" href="#hockey" data-i18n="hero.cta2">{content.hero.cta2}</a>
+      </div>
+      <div>
+        <span class="scroll-hint reveal d3">
+          <span data-i18n="hero.scroll">{content.hero.scroll}</span><i></i>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
