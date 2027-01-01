@@ -1,0 +1,12 @@
+---
+import { CIRCUIT_SEED, SILKSCREEN_REFS } from '../scripts/circuit';
+---
+
+<svg
+  id="pcb"
+  class="pcb"
+  aria-hidden="true"
+  data-seed={CIRCUIT_SEED}
+  data-refs={SILKSCREEN_REFS.join(' ')}
+></svg>
+<span class="pulse" id="pulse" aria-hidden="true"></span>

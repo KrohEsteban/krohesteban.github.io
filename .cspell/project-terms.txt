@@ -14,6 +14,7 @@ chequeos
 Chequeos
 cli2
 colour
+Credly
 cspell
 DB2
 devops
@@ -84,3 +85,15 @@ Versioná
 WhatsApp
 WordPress
 workflow
+Automations
+Contame
+Escribime
+lede
+mantenible
+organise
+organiser
+organising
+Recorré
+Timelapse
+timelapse
+Menlo

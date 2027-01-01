@@ -1,0 +1,43 @@
+---
+type ChipIcon = 'mcu' | 'bank' | 'cert' | 'hockey' | 'lab' | 'link';
+
+interface Props {
+  section: string;
+  reference: string;
+  icon: ChipIcon;
+  active?: boolean;
+}
+
+const { section, reference, icon, active = false } = Astro.props;
+
+const icons: Record<ChipIcon, string> = {
+  mcu: '<path d="M9.5 4.5A3.5 3.5 0 0 0 6 8c0 .4.1.8.2 1.1A3.3 3.3 0 0 0 4 12a3.4 3.4 0 0 0 3 3.3A3.2 3.2 0 0 0 10 18a3 3 0 0 0 2-1 3 3 0 0 0 2 1 3.2 3.2 0 0 0 3-2.7A3.4 3.4 0 0 0 20 12a3.3 3.3 0 0 0-2.2-2.9c.1-.3.2-.7.2-1.1a3.5 3.5 0 0 0-5-3.1 3 3 0 0 0-1.5-.4z"/><path d="M12 8v9M9 10.5h1.6M15 10.5h-1.6M9.5 14H11M15 14h-1.5"/>',
+  bank: '<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  cert: '<path d="M12 2l7 3v6c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V5l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  hockey:
+    '<circle cx="12" cy="17.5" r="3"/><path d="M5 3l6 10.5M19 3l-6 10.5M3.5 7.5l3-2.5M20.5 7.5l-3-2.5"/>',
+  lab: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h4"/>',
+  link: '<path d="M9 13l6-6M7 11l-2 2a3 3 0 0 0 4 4l2-2M17 13l2-2a3 3 0 0 0-4-4l-2 2"/>',
+};
+---
+
+<div class="chip-col">
+  <div
+    class:list={['chip', { on: active }]}
+    data-chip-node
+    data-section={section}
+    aria-hidden="true"
+  >
+    <i class="p p-t"></i><i class="p p-b"></i><i class="p p-l"></i><i class="p p-r"></i>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      set:html={icons[icon]}
+    />
+  </div>
+  <span class="chip-ref">{reference}</span>
+</div>

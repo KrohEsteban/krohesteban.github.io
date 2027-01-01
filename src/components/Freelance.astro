@@ -1,0 +1,33 @@
+---
+import Chip from './Chip.astro';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+---
+
+<section id="freelance" class="sec">
+  <div class="sec-grid">
+    <Chip section="freelance" reference="U5 · LAB" icon="lab" />
+    <div class="sec-content">
+      <span class="eyebrow reveal" data-i18n="free.eyebrow">{content.free.eyebrow}</span>
+      <h2 class="sec-title reveal" data-i18n="free.title">{content.free.title}</h2>
+      <div class="free-compact">
+        <article class="card reveal">
+          <p class="free-body" data-i18n="free.body">{content.free.body}</p>
+          <div class="tags free-tags" data-i18n-tags="free.tags">
+            {content.free.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </article>
+        <aside class="card free-side reveal d1">
+          <span class="eyebrow" data-i18n="free.sideEyebrow">{content.free.sideEyebrow}</span>
+          <p data-i18n="free.sideBody">{content.free.sideBody}</p>
+          <a class="btn primary" href="#contacto" data-i18n="free.cta">{content.free.cta}</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

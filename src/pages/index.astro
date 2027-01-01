@@ -1,15 +1,19 @@
 ---
-import Experience from '../components/Experience.astro';
-import TechList from '../components/TechList.astro';
-import EstebanSVG from '../components/EstebanSVG.astro';
-import ContactList from '../components/ContactList.astro';
-import Perfil from '../assets/perfil.jpg';
-import { Image } from 'astro:assets';
+import SiteNav from '../components/SiteNav.astro';
+import Hero from '../components/Hero.astro';
+import Company from '../components/Company.astro';
+import Certification from '../components/Certification.astro';
+import HockeyTimelapse from '../components/HockeyTimelapse.astro';
+import Freelance from '../components/Freelance.astro';
+import Contact from '../components/Contact.astro';
+import PcbLayer from '../components/PcbLayer.astro';
+import contacts from '../data/contacts.json';
+import { content, DEFAULT_LANG } from '../data/i18n';
 import { OG_HEIGHT, OG_WIDTH } from '../data/og';
 import '../styles/global.css';
 
-const pageTitle = 'Esteban Kroh – Developer';
-const pageDescription = 'CV online de Esteban Kroh. Experiencia en desarrollo, automatización y despliegues en AWS.';
+const page = content[DEFAULT_LANG];
+const verifyUrl = content.es.cert.verifyUrl || content.en.cert.verifyUrl;
 
 if (!Astro.site) {
   throw new Error('`site` debe estar definido en astro.config.mjs');
@@ -17,20 +21,35 @@ if (!Astro.site) {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL('/og.jpg', Astro.site);
+
+const profileLinks = contacts
+  .filter((contact) => contact.key === 'github' || contact.key === 'linkedin')
+  .map((contact) => contact.link);
+
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Esteban Kroh',
+  url: canonicalURL.href,
+  jobTitle: page.hero.kicker,
+  description: page.meta.description,
+  sameAs: profileLinks,
+}).replace(/</g, '\\u003c');
 ---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={pageDescription} />
+    <title>{page.meta.title}</title>
+    <meta name="description" content={page.meta.description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e13" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonicalURL.href} />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
+    <meta property="og:title" content={page.meta.title} />
+    <meta property="og:description" content={page.meta.description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL.href} />
     <meta property="og:image" content={ogImageURL.href} />
@@ -40,55 +59,381 @@ const ogImageURL = new URL('/og.jpg', Astro.site);
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:title" content={page.meta.title} />
+    <meta name="twitter:description" content={page.meta.description} />
     <meta name="twitter:image" content={ogImageURL.href} />
+
+    <script is:inline type="application/ld+json" set:html={personJsonLd}></script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
-    <header>
-      <main>
-        <div class="perfil-container">
-          <div class="blur-wrapper">
-            <Image
-              src={Perfil}
-              alt="Perfil Esteban Kroh"
-              class="perfil"
-              width={150}
-              height={150}
-              loading="eager"
-            />
-          </div>
-          <EstebanSVG />
-        </div>
-        <h2 style={`text-align: center`}>Developer Full-Stack / DevOps</h2>
-        <section>
-          <h2>Sobre mí</h2>
-          <p>Soy desarrollador, construyo productos de punta a punta y disfruto automatizar procesos manuales para crear soluciones escalables y mantenibles. Mis experiencias me brindaron herramientas para afrontar proyectos diversos, cuidando la calidad y los tiempos de entrega, siempre con foco en el producto. Me gusta el mundo DevOps y la automatización, como parte de un todo orientado a construir herramientas útiles que usamos día a día.</p>
-          <p>Más allá del desarrollo, lidero el roller hockey en La Pampa: comencé como profesor y hoy soy referente y dirigente. Esta experiencia me enseñó a organizar equipos, comunicarme de forma efectiva y ejecutar proyectos con impacto real, siempre buscando mejorar en cada paso: planificar, actuar, aprender y volver a iterar.</p>
-          <p>Si buscás a alguien comprometido, práctico y con mentalidad de mejora continua, hablemos!</p>
-        </section>
-        <Experience />
-        <TechList />
-        <ContactList />
-      </main>
-    </header>
+    <SiteNav content={page} />
+    <main>
+      <div class="board-inner">
+        <PcbLayer />
+        <Hero content={page} />
+        <Company content={page} />
+        <Certification content={page} verifyUrl={verifyUrl} />
+        <HockeyTimelapse content={page} />
+        <Freelance content={page} />
+        <Contact content={page} />
+      </div>
+    </main>
+    <footer>
+      <div class="board-inner">
+        <span data-i18n="footer.text">{page.footer.text}</span>
+      </div>
+    </footer>
   </body>
 </html>
 
 <script>
-  const imgs = document.querySelectorAll('.perfil-img') as NodeListOf<HTMLImageElement>;
-  if (typeof window !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', () => {
-      const imgs = document.querySelectorAll('.perfil') as NodeListOf<HTMLImageElement>;
-      imgs.forEach(img => {
-        if (img.complete) {
-          img.setAttribute('loaded', '');
-        } else {
-          img.addEventListener('load', () => {
-            img.setAttribute('loaded', '');
-          });
+  import { content, type Lang } from '../data/i18n';
+  import { buildCircuit, getHockeyScrollState, updateHockeyFrame, updateSpine } from '../scripts/circuit';
+
+  const STORAGE_KEY = 'estebankroh-lang';
+
+  const isValidSeed = (value: number): boolean =>
+    Number.isInteger(value) && value >= 0 && value <= 0xffffffff;
+
+  const createCircuitSeed = (): number | undefined => {
+    try {
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        const values = new Uint32Array(1);
+        crypto.getRandomValues(values);
+        const value = values[0];
+        if (value !== undefined) return value;
+      }
+    } catch {
+      // crypto unavailable: fall back to Math.random.
+    }
+    const fallback = Math.floor(Math.random() * 0x100000000);
+    return isValidSeed(fallback) ? fallback >>> 0 : undefined;
+  };
+
+  const circuitSeed = createCircuitSeed();
+
+  const isLang = (value: string | null | undefined): value is Lang =>
+    value === 'es' || value === 'en';
+
+  const lookupValue = (data: unknown, path: string): unknown =>
+    path.split('.').reduce<unknown>((current, key) => {
+      if (current && typeof current === 'object' && key in current) {
+        return (current as Record<string, unknown>)[key];
+      }
+      return undefined;
+    }, data);
+
+  const lookupText = (data: unknown, path: string): string => {
+    const value = lookupValue(data, path);
+    return typeof value === 'string' ? value : '';
+  };
+
+  let lang: Lang = 'es';
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (isLang(stored)) lang = stored;
+  } catch {
+    // localStorage unavailable: keep the Spanish default.
+  }
+
+  let tlIndex = -1;
+  let tlSlot = -1;
+
+  const getSteps = (target: Lang) => content[target].hockey.steps;
+
+  const updateHockey = (force = false) => {
+    const track = document.getElementById('tlTrack');
+    if (!track) return;
+    const steps = getSteps(lang);
+    if (steps.length === 0) return;
+
+    const { progress } = getHockeyScrollState();
+    const scaled = progress * steps.length;
+    const index = Math.min(steps.length - 1, Math.floor(scaled));
+    const subProgress = Math.min(1, Math.max(0, scaled - index));
+    const half = subProgress < 0.5 ? 0 : 1;
+    const activeSlot = index * 2 + half;
+
+    updateHockeyFrame(progress);
+
+    const stepChanged = force || index !== tlIndex;
+    if (!stepChanged && activeSlot === tlSlot) return;
+
+    if (stepChanged) {
+      tlIndex = index;
+      document.querySelectorAll<HTMLElement>('#tlRail li').forEach((item, itemIndex) => {
+        item.classList.toggle('on', itemIndex === index);
+      });
+
+      const card = document.getElementById('tlCard');
+      const step = steps[index];
+      if (card && step) {
+        const tag = card.querySelector<HTMLElement>('[data-card-tag]');
+        const title = card.querySelector<HTMLElement>('[data-card-title]');
+        const text = card.querySelector<HTMLElement>('[data-card-text]');
+        if (tag) tag.textContent = step.tag;
+        if (title) title.textContent = step.title;
+        if (text) text.textContent = step.text;
+        const anim = card.querySelector<HTMLElement>('.anim');
+        if (anim) {
+          anim.classList.remove('anim');
+          void anim.offsetWidth;
+          anim.classList.add('anim');
+        }
+      }
+    }
+
+    tlSlot = activeSlot;
+    document.querySelectorAll<HTMLElement>('#tlMedia .tl-media-slot').forEach((slot, slotIndex) => {
+      const active = slotIndex === activeSlot;
+      slot.classList.toggle('on', active);
+      if (active) slot.removeAttribute('aria-hidden');
+      else slot.setAttribute('aria-hidden', 'true');
+    });
+  };
+
+  const syncHockeyText = () => {
+    const steps = getSteps(lang);
+
+    document.querySelectorAll<HTMLElement>('#tlRail [data-hockey-step]').forEach((item) => {
+      const step = steps[Number(item.dataset.hockeyStep)];
+      const title = item.querySelector<HTMLElement>('[data-hockey-title]');
+      if (step && title) title.textContent = step.title;
+    });
+
+    document.querySelectorAll<HTMLElement>('.tl-fallback [data-hockey-step]').forEach((card) => {
+      const step = steps[Number(card.dataset.hockeyStep)];
+      if (!step) return;
+      const tag = card.querySelector<HTMLElement>('[data-hockey-tag]');
+      const title = card.querySelector<HTMLElement>('[data-hockey-title]');
+      const text = card.querySelector<HTMLElement>('[data-hockey-text]');
+      if (tag) tag.textContent = step.tag;
+      if (title) title.textContent = step.title;
+      if (text) text.textContent = step.text;
+    });
+
+    const photoLabel = content[lang].hockey.photo;
+    document.querySelectorAll<HTMLElement>('[data-ph-step]').forEach((element) => {
+      const stepNumber = element.dataset.phStep;
+      if (stepNumber) {
+        element.textContent = `${photoLabel} · patinaje-${stepNumber}.jpg`;
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('#tlMedia .tl-media-slot').forEach((slot) => {
+      const image = slot.querySelector('img');
+      const step = steps[Number(slot.dataset.step)];
+      if (image && step) {
+        image.alt = step.title;
+      }
+    });
+
+    tlIndex = -1;
+    tlSlot = -1;
+    updateHockey(true);
+  };
+
+  const renderVerify = (target: Lang) => {
+    const host = document.getElementById('certVerify');
+    if (!host) return;
+    const verifyUrl = content.es.cert.verifyUrl || content.en.cert.verifyUrl;
+    const label = content[target].cert.verify;
+    const existing = host.firstElementChild;
+
+    if (verifyUrl) {
+      let link = existing instanceof HTMLAnchorElement ? existing : null;
+      if (!link) {
+        host.replaceChildren();
+        link = document.createElement('a');
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        host.append(link);
+      }
+      link.href = verifyUrl;
+      link.textContent = label;
+    } else {
+      let disabled = existing instanceof HTMLSpanElement ? existing : null;
+      if (!disabled) {
+        host.replaceChildren();
+        disabled = document.createElement('span');
+        disabled.className = 'verify-disabled';
+        disabled.setAttribute('aria-disabled', 'true');
+        host.append(disabled);
+      }
+      disabled.textContent = label;
+    }
+  };
+
+  const applyLang = (next: Lang) => {
+    lang = next;
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore persistence failures.
+    }
+
+    const text = content[next];
+    document.documentElement.lang = next;
+    document.title = text.meta.title;
+
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) {
+      description.content = text.meta.description;
+    }
+
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[property="og:title"], meta[name="twitter:title"]')
+      .forEach((meta) => {
+        meta.content = text.meta.title;
+      });
+
+    document
+      .querySelectorAll<HTMLMetaElement>(
+        'meta[property="og:description"], meta[name="twitter:description"]',
+      )
+      .forEach((meta) => {
+        meta.content = text.meta.description;
+      });
+
+    document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      if (key) {
+        element.textContent = lookupText(text, key);
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((element) => {
+      const key = element.dataset.i18nHtml;
+      if (key) {
+        element.innerHTML = lookupText(text, key);
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-aria-i18n]').forEach((element) => {
+      const key = element.dataset.ariaI18n;
+      if (key) {
+        element.setAttribute('aria-label', lookupText(text, key));
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-i18n-tags]').forEach((element) => {
+      const key = element.dataset.i18nTags;
+      const value = key ? lookupValue(text, key) : undefined;
+      if (!Array.isArray(value)) return;
+      element.replaceChildren(
+        ...value.map((tag) => {
+          const item = document.createElement('span');
+          item.className = 'tag';
+          item.textContent = String(tag);
+          return item;
+        }),
+      );
+    });
+
+    const labels = text.contact.labels as Record<string, string>;
+    document.querySelectorAll<HTMLElement>('[data-contact-label]').forEach((element) => {
+      const key = element.dataset.contactLabel;
+      if (key && key in labels) {
+        element.textContent = labels[key] ?? '';
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.lang button').forEach((button) => {
+      const active = button.dataset.lang === next;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+    renderVerify(next);
+    syncHockeyText();
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.lang button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = button.dataset.lang;
+      if (isLang(next)) {
+        applyLang(next);
+        buildCircuit(circuitSeed);
+      }
+    });
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
         }
       });
+    },
+    { threshold: 0.12 },
+  );
+
+  document.querySelectorAll('.reveal:not(.in)').forEach((element) => revealObserver.observe(element));
+
+  const railLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.rail a'));
+  const chips = Array.from(document.querySelectorAll<HTMLElement>('.chip[data-chip-node]'));
+
+  const setActiveSection = (id: string) => {
+    railLinks.forEach((link) => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('on', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
-  }
+    chips.forEach((chip) => {
+      chip.classList.toggle('on', chip.dataset.section === id);
+    });
+  };
+
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+
+  document.querySelectorAll<HTMLElement>('main section[id]').forEach((section) => {
+    navObserver.observe(section);
+  });
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateHockey(false);
+        updateSpine();
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+
+  let resizeTimer: number | undefined;
+  window.addEventListener('resize', () => {
+    updateHockey(true);
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => buildCircuit(circuitSeed), 120);
+  });
+  window.addEventListener('load', () => {
+    buildCircuit(circuitSeed);
+    updateSpine();
+  });
+
+  applyLang(lang);
+  buildCircuit(circuitSeed);
 </script>

@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Chip from './Chip.astro';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+}
+
+const { content } = Astro.props;
+const steps = content.hockey.steps;
+
+const hockeyModules = import.meta.glob('/src/assets/hockey/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, ImageMetadata>;
+
+const mediaSlots = steps.flatMap((step, stepIndex) =>
+  [0, 1].map((halfIndex) => {
+    const slotNumber = stepIndex * 2 + halfIndex + 1;
+    const base = `/src/assets/hockey/patinaje-${slotNumber}`;
+    const key = Object.keys(hockeyModules).find((path) => path.startsWith(`${base}.`));
+    return {
+      stepIndex,
+      slotNumber,
+      title: step.title,
+      image: key ? hockeyModules[key] : undefined,
+    };
+  }),
+);
+
+const firstStep = steps[0];
+---
+
+<section id="hockey" class="tl">
+  <div class="sec-grid">
+    <Chip section="hockey" reference="U4 · HOCKEY" icon="hockey" />
+    <div class="sec-content">
+      <div class="tl-track" id="tlTrack">
+        <div class="tl-stage">
+          <svg class="tl-frame" id="tlFrame" aria-hidden="true"></svg>
+          <span class="tl-pulse" id="tlPulse" aria-hidden="true"></span>
+          <div class="tl-panel" id="tlPanel">
+            <div class="tl-head">
+              <span class="eyebrow" data-i18n="hockey.eyebrow">{content.hockey.eyebrow}</span>
+              <h2 class="sec-title" data-i18n="hockey.title">{content.hockey.title}</h2>
+              <p class="sec-lede" data-i18n="hockey.lede">{content.hockey.lede}</p>
+            </div>
+            <div class="tl-body">
+              <ol class="tl-rail" id="tlRail">
+                {steps.map((step, index) => (
+                  <li data-hockey-step={index} class={index === 0 ? 'on' : undefined}>
+                    <span class="dot"></span>
+                    <span data-hockey-title>{step.title}</span>
+                  </li>
+                ))}
+              </ol>
+              <div class="tl-card" id="tlCard" aria-live="polite">
+                <div class="anim">
+                  <span class="tl-step-tag" data-card-tag>{firstStep.tag}</span>
+                  <h3 data-card-title>{firstStep.title}</h3>
+                  <p data-card-text>{firstStep.text}</p>
+                </div>
+              </div>
+              <div class="tl-media" id="tlMedia">
+                {mediaSlots.map((slot) => (
+                  <div
+                    class={`tl-media-slot${slot.slotNumber === 1 ? ' on' : ''}`}
+                    data-step={slot.stepIndex}
+                    data-slot={slot.slotNumber}
+                    aria-hidden={slot.slotNumber === 1 ? undefined : 'true'}
+                  >
+                    {slot.image ? (
+                      <Image src={slot.image} alt={slot.title} loading="lazy" />
+                    ) : (
+                      <span class="ph-label" data-ph-step={slot.slotNumber}>
+                        {content.hockey.photo} · patinaje-{slot.slotNumber}.jpg
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-fallback">
+        {steps.map((step, index) => (
+          <article class="card" data-hockey-step={index}>
+            <span class="tl-step-tag" data-hockey-tag>{step.tag}</span>
+            <h3 data-hockey-title>{step.title}</h3>
+            <p data-hockey-text>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

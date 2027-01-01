@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Chip from './Chip.astro';
+import type { Content } from '../data/i18n';
+
+interface Props {
+  content: Content;
+  verifyUrl: string;
+}
+
+const { content, verifyUrl } = Astro.props;
+
+const certImages = import.meta.glob('/src/assets/cert/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, ImageMetadata>;
+
+const certImage = Object.entries(certImages).find(([path]) =>
+  /\/aws-cert\.[^/]+$/.test(path),
+)?.[1];
+---
+
+<section id="certificacion" class="sec">
+  <div class="sec-grid">
+    <Chip section="certificacion" reference="U3 · CERT" icon="cert" />
+    <div class="sec-content">
+      <span class="eyebrow reveal" data-i18n="cert.eyebrow">{content.cert.eyebrow}</span>
+      <h2 class="sec-title reveal" data-i18n="cert.title">{content.cert.title}</h2>
+      <article class="card cert reveal">
+        <div class="cert-badge">
+          {certImage ? (
+            verifyUrl ? (
+              <a href={verifyUrl} target="_blank" rel="noopener noreferrer">
+                <Image src={certImage} alt={content.cert.name} />
+              </a>
+            ) : (
+              <Image src={certImage} alt={content.cert.name} />
+            )
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffb648" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 2l7 3v6c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V5l7-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          )}
+        </div>
+        <div>
+          <span class="chip-aws" data-i18n="cert.kicker">{content.cert.kicker}</span>
+          <h3 data-i18n="cert.name">{content.cert.name}</h3>
+          <p data-i18n="cert.body">{content.cert.body}</p>
+        </div>
+        <div class="verify" id="certVerify">
+          {verifyUrl ? (
+            <a href={verifyUrl} target="_blank" rel="noopener noreferrer">{content.cert.verify}</a>
+          ) : (
+            <span class="verify-disabled" aria-disabled="true">{content.cert.verify}</span>
+          )}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
